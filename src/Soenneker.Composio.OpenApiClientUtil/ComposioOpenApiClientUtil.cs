@@ -20,9 +20,10 @@ public sealed class ComposioOpenApiClientUtil : IComposioOpenApiClientUtil
 
     public ComposioOpenApiClientUtil(IComposioOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<ComposioOpenApiClient>(async token =>
+        _client = new AsyncSingleton<ComposioOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IComposioOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 

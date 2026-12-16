@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Composio.OpenApiClient" Version="11.0.196" />
+        <PackageReference Include="Soenneker.Composio.OpenApiClient" Version="11.0.197" />
         <PackageReference Include="Soenneker.Composio.HttpClients" Version="11.0.221" />
     </ItemGroup>
 </Project>

@@ -16,6 +16,7 @@ namespace Soenneker.Composio.OpenApiClientUtil;
 ///<inheritdoc cref="IComposioOpenApiClientUtil"/>
 public sealed class ComposioOpenApiClientUtil : IComposioOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<ComposioOpenApiClient> _client;
 
     public ComposioOpenApiClientUtil(IComposioOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class ComposioOpenApiClientUtil : IComposioOpenApiClientUtil
             var clientProvider = (IComposioOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new ComposioOpenApiClient(requestAdapter);
         });
